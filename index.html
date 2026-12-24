@@ -6,11 +6,28 @@
 <title>CPU scheduling practice</title>
 <meta name="description" content="Learn and practise SJF, SRTF, FCFS, HRRN and round robin CPU scheduling on your own set of processes.">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><path fill='%23257de0' d='M0 2h9v5H0z'/><path fill='%23f47230' d='M7 9h9v5H7z'/></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&display=swap">
 <link rel="stylesheet" href="style.css">
+<script>
+  // Same key as giovanni.liboni.me, read before first paint so the theme does not flash.
+  if (localStorage.getItem('theme') === 'light') document.documentElement.dataset.theme = 'light';
+</script>
 <script type="module" src="app.js"></script>
 <script type="module" src="tour.js"></script>
 </head>
 <body>
+<nav aria-label="Site">
+  <a class="brand" href="https://giovanni.liboni.me/">giovanni-liboni</a>
+  <div>
+    <a href="https://giovanni.liboni.me/">about</a>
+    <a href="https://giovanni.liboni.me/projects/" class="active">projects</a>
+    <a href="https://giovanni.liboni.me/publications/">publications</a>
+    <button type="button" id="theme" aria-label="Toggle theme">~/theme</button>
+  </div>
+</nav>
+
 <header>
   <h1>CPU scheduling practice</h1>
   <p>Enter a set of processes and compare how five algorithms share the CPU, or fill in a schedule yourself, one decision at a time.</p>

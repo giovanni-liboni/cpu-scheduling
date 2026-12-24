@@ -292,6 +292,11 @@ $('clear').onclick = () => {
   edited();
   $('add').focus();
 };
+$('theme').onclick = () => {
+  const theme = document.documentElement.dataset.theme === 'light' ? 'dark' : 'light';
+  document.documentElement.dataset.theme = theme;
+  localStorage.setItem('theme', theme);
+};
 $('form').oninput = edited;
 $('start').onclick = startPractice;
 $('form').onsubmit = (event) => event.preventDefault();
