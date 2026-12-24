@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CPU scheduling practice</title>
+<meta name="description" content="Learn and practise SJF, SRTF, FCFS, HRRN and round robin CPU scheduling on your own set of processes.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><path fill='%23257de0' d='M0 2h9v5H0z'/><path fill='%23f47230' d='M7 9h9v5H7z'/></svg>">
+<link rel="stylesheet" href="style.css">
+<script type="module" src="app.js"></script>
+</head>
+<body>
+<header>
+  <h1>CPU scheduling practice</h1>
+  <p>Enter a set of processes and compare how five algorithms share the CPU, or fill in a schedule yourself, one decision at a time.</p>
+</header>
+
+<main>
+  <form id="form" autocomplete="off" novalidate>
+    <h2>Processes</h2>
+    <table class="input">
+      <thead>
+        <tr><th scope="col">Name</th><th scope="col">Arrival</th><th scope="col">Burst</th><td></td></tr>
+      </thead>
+      <tbody id="rows"></tbody>
+    </table>
+    <div class="actions">
+      <button type="button" id="add">Add process</button>
+      <button type="button" id="clear" class="quiet">Clear all</button>
+    </div>
+    <label class="quantum">Round robin quantum
+      <input id="quantum" type="number" min="1" max="99" step="1" value="2" required>
+    </label>
+    <p id="message" role="status"></p>
+  </form>
+
+  <section aria-labelledby="schedules">
+    <h2 id="schedules">Schedules</h2>
+    <div class="practice">
+      <label>Fill one in yourself
+        <select id="algorithm"></select>
+      </label>
+      <button type="button" id="start">Start practice</button>
+      <div id="question" hidden>
+        <p id="rule"></p>
+        <p id="feedback" role="status"></p>
+        <p id="prompt"></p>
+        <div id="answers" class="actions"></div>
+      </div>
+    </div>
+    <div id="chart" class="paper" tabindex="0" role="group" aria-labelledby="schedules"></div>
+  </section>
+
+  <section id="results" aria-label="Times per process">
+    <div id="tables"></div>
+    <details>
+      <summary>Schedules as text</summary>
+      <dl id="text"></dl>
+    </details>
+    <details open>
+      <summary>How each algorithm chooses</summary>
+      <dl id="rules"></dl>
+      <p>Ties go to the process that arrived first, then to the one listed first. Context switches take no time.</p>
+    </details>
+  </section>
+</main>
+
+<footer>
+  <p>By Giovanni Liboni. <a href="https://github.com/giovanni-liboni/cpu-scheduling">Source code</a>, GPL-2.0-or-later.</p>
+</footer>
+</body>
+</html>
