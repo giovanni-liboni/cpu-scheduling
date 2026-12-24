@@ -3,7 +3,7 @@ CPU scheduling practice
 
 A web page for learning CPU scheduling: SJF, SRTF, FCFS, HRRN and round robin. Enter a set of processes to compare the schedules, or fill one in yourself and get the reason behind each decision.
 
-It is plain HTML, CSS and JavaScript with no build step or dependencies. To put it on a website, host `index.html`, `style.css`, `app.js` and `scheduler.js` in the same folder.
+It is plain HTML, CSS and JavaScript with no build step or dependencies. To put it on a website, host `index.html`, `style.css`, `app.js`, `tour.js` and `scheduler.js` in the same folder.
 
 ## Development
 

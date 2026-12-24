@@ -8,11 +8,13 @@
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><path fill='%23257de0' d='M0 2h9v5H0z'/><path fill='%23f47230' d='M7 9h9v5H7z'/></svg>">
 <link rel="stylesheet" href="style.css">
 <script type="module" src="app.js"></script>
+<script type="module" src="tour.js"></script>
 </head>
 <body>
 <header>
   <h1>CPU scheduling practice</h1>
   <p>Enter a set of processes and compare how five algorithms share the CPU, or fill in a schedule yourself, one decision at a time.</p>
+  <button type="button" id="tour-start">Show me how it works</button>
 </header>
 
 <main>
@@ -68,5 +70,15 @@
 <footer>
   <p>By Giovanni Liboni. <a href="https://github.com/giovanni-liboni/cpu-scheduling">Source code</a>, GPL-2.0-or-later.</p>
 </footer>
+
+<dialog id="tour" aria-labelledby="tour-count" aria-describedby="tour-text">
+  <p id="tour-count"></p>
+  <p id="tour-text" aria-live="polite"></p>
+  <div class="actions">
+    <button type="button" id="tour-next">Next</button>
+    <button type="button" id="tour-back" class="quiet">Back</button>
+    <button type="button" id="tour-close" class="quiet">Close</button>
+  </div>
+</dialog>
 </body>
 </html>

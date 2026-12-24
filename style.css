@@ -37,6 +37,26 @@ main { display: grid; grid-template-columns: 19rem minmax(0, 1fr); gap: 2rem; al
   #results { grid-column: auto; }
 }
 
+#tour-start { margin-bottom: 2rem; }
+header p:has(+ #tour-start) { margin-bottom: 1rem; }
+#tour {
+  position: fixed; inset: auto 0 1rem; width: min(32rem, 100% - 2rem); padding: 1.25rem;
+  color: var(--ink); background: var(--paper); border: 1px solid var(--line); border-radius: 8px;
+}
+#tour::backdrop { background: none; }
+#tour p { margin: 0; }
+#tour-count { font-size: .875rem; color: var(--ink-2); }
+#tour .actions { margin: 1rem 0 0; }
+#tour-close { margin-left: auto; }
+/* Room to scroll the last sections clear of the tour panel. */
+body:has(#tour[open]) { padding-bottom: 60vh; }
+/* The shadow dims everything except the part being explained. */
+.spotlight {
+  position: relative; z-index: 1; scroll-margin-top: 1.5rem;
+  outline: 3px solid var(--pen); outline-offset: 6px; box-shadow: 0 0 0 200vmax rgb(0 0 0 / .45);
+}
+@media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
+
 table { border-collapse: collapse; font-variant-numeric: tabular-nums; }
 th { font-weight: 500; text-align: left; }
 .input { width: 100%; }
@@ -44,6 +64,7 @@ th { font-weight: 500; text-align: left; }
 .input td { padding: .2rem .4rem .2rem 0; }
 .input td:last-child { padding-right: 0; width: 1%; }
 .input input { width: 100%; }
+.input td:nth-child(2), .input td:nth-child(3) { width: 4rem; }
 input, select, button { font: inherit; border-radius: 4px; min-height: 2.25rem; }
 input, select { padding: .25rem .5rem; color: var(--ink); background: var(--paper); border: 1px solid var(--line); }
 input[type="number"] { appearance: textfield; }
